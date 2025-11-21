@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>Exceldə Data Analysis ToolPak - Regressiya Təhlili</title>
+    <style>
+        /* Əsas Konteyner və Ümumi Stil */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; }
+        .canvas-container { 
+            width: 90%; 
+            max-width: 1200px; 
+            margin: 20px auto; 
+            padding: 20px; 
+            background-color: #fff; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+            border-radius: 8px;
+        }
+
+        /* Başlıqlar */
+        h1 { color: #0078d4; border-bottom: 3px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #333; margin-top: 25px; border-left: 5px solid #ff4500; padding-left: 10px; }
+        h3 { color: #555; margin-top: 15px; border-bottom: 1px dashed #ccc; padding-bottom: 5px; }
+
+        /* Cədvəllər üçün Ümumi Stil */
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 0.9em; }
+        th, td { padding: 10px; text-align: left; border: 1px solid #ddd; }
+        th { background-color: #e9e9e9; font-weight: 600; color: #333; }
+        
+        /* Addım Cədvəlləri üçün Stil */
+        .step-table th:first-child, .step-table td:first-child { width: 80px; text-align: center; font-weight: bold; background-color: #ffe0b2; color: #ff4500; }
+        
+        /* Analiz Nəticə Cədvəlləri üçün Xüsusi Stil */
+        .analysis-table th { background-color: #0078d4; color: white; }
+        .highlight-green { background-color: #e8f5e9; color: #1e8449; font-weight: bold; }
+        .highlight-red { color: #ff4500; font-weight: bold; }
+        .note { margin-top: 10px; padding: 10px; border-left: 4px solid #f9a825; background-color: #fffde7; }
+        
+        /* Əmsallar Cədvəli üçün Yaşıl Rənglənmə (P-value < 0.05) */
+        .p-sig { color: #1e8449; font-weight: bold; }
+        .r-sq-val { color: #ff4500; font-weight: bold; }
+
+    </style>
+</head>
+<body>
+
+<div class="canvas-container">
+    
+    <h1>Exceldə Data Analysis ToolPak - Çoxdəyişənli Regressiya Analizi</h1>
+    
+    <!-- I. TOOLPAK ƏLAVƏ EDİLMƏSİ -->
+    <h2>I. Excel-də Data Analysis ToolPak-ın Əlavə Edilməsi</h2>
+    <p>Bu əlavə, statistik və mühəndislik analizi üçün lazım olan Regressiya, ANOVA və digər alətləri Excel-ə daxil edir.</p>
+
+    <table class="step-table">
+        <thead>
+            <tr>
+                <th style="width: 50px;">Addım</th>
+                <th style="width: 120px;">Şəkil İşarəsi</th>
+                <th>Təsvir</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>1</td><td><span class="highlight-red">1</span> (File)</td><td>Excel-in yuxarı sol küncündə **File** (Fayl) menyusuna daxil olun.</td></tr>
+            <tr><td>2</td><td><span class="highlight-red">2</span> (Options)</td><td>Açılan menyunun ən aşağısında yerləşən **Options** (Seçimlər) düyməsini sıxın.</td></tr>
+            <tr><td>3</td><td><span class="highlight-red">3</span> (Add-ins)</td><td>*Excel Options* pəncərəsində, sol menyudan **Add-ins** (Əlavələr) bölməsini seçin.</td></tr>
+            <tr><td>4</td><td><span class="highlight-red">4</span> (Go)</td><td>**Manage** sahəsində **Excel Add-ins** seçili olduğundan əmin olun və sonra **Go...** düyməsini sıxın.</td></tr>
+            <tr><td>5</td><td><span class="highlight-red">5</span> (Analysis ToolPak)</td><td>Yeni açılan *Add-ins* pəncərəsində, **Analysis ToolPak** qutusunu işarələyin.</td></tr>
+            <tr><td>6</td><td><span class="highlight-red">6</span> (OK)</td><td>Prosesi tamamlamaq üçün **OK** düyməsini sıxın.</td></tr>
+        </tbody>
+    </table>
+    
+    <!-- II. REGRESSİYA ANALİZİNƏ BAŞLANMASI -->
+    <h2>II. Regressiya Analizinə Başlanması</h2>
+    <p>ToolPak əlavə edildikdən sonra, Data menyusunda yeni bir alət görünəcək.</p>
+    
+    <table class="step-table">
+        <tbody>
+            <tr><td>7</td><td><span class="highlight-red">7</span> (Data)</td><td>Excel-in əsas lentində **Data** (Verilənlər) menyusuna keçin.</td></tr>
+            <tr><td>8</td><td><span class="highlight-red">8</span> (Data Analysis)</td><td>Menyu lentinin ən sağ küncündə yeni əlavə olunmuş **Data Analysis** (Verilənlər Analizi) düyməsini sıxın.</td></tr>
+            <tr><td>9-10</td><td><span class="highlight-red">Qırmızı Çərçivə</span></td><td>Açılan pəncərədə **Regression** (Regressiya) modelini seçin və **OK** düyməsini sıxın.</td></tr>
+        </tbody>
+    </table>
+    
+    <!-- III. DATANIN ƏLAVƏ EDİLMƏSİ -->
+    <h2>III. Datanın Əlavə Edilməsi (Data Input) - Dərin İzah</h2>
+    <p>Regressiya modelinin düzgün qurulması üçün giriş parametrlərinin dəqiq müəyyən edilməsi vacibdir.</p>
+
+    <table class="analysis-table">
+        <thead>
+            <tr>
+                <th style="width: 180px;">Parametr</th>
+                <th style="width: 150px;">Təyinatı</th>
+                <th>Ətraflı İzah və Tövsiyələr</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>**Input Y Range**</td>
+                <td>Asılı Dəyişən (Y)</td>
+                <td>Proqnozlaşdırmaq istədiyiniz nəticə dəyişəninin olduğu sütundur. (Məsələn: 'left' - işdən çıxma). <span class="highlight-red">Arlığa sütun başlığını daxil etməyi unutmayın.</span></td>
+            </tr>
+            <tr>
+                <td>**Input X Range**</td>
+                <td>Asılı Olmayan Dəyişənlər (X)</td>
+                <td>Təsirini ölçmək istədiyiniz bütün faktorların (predictor variables) olduğu sütunlardır. <span class="highlight-red">Bütün X dəyişənləri Excel-də yanaşı olmalıdır.</span></td>
+            </tr>
+            <tr>
+                <td>**Labels**</td>
+                <td>Başlıqlar</td>
+                <td>Əgər aralığa başlıqları daxil etmisinizsə (yəni A1-dən başlamısınızsa) bu qutunu mütləq işarələyin.</td>
+            </tr>
+            <tr>
+                <td>**Confidence Level**</td>
+                <td>Etibarlılıq Səviyyəsi</td>
+                <td>Standart olaraq **95%** seçilir. Bu, əmsalın əsl dəyərinin 95% ehtimalla tapılan intervalda olacağını göstərir.</td>
+            </tr>
+            <tr>
+                <td>**Output Options**</td>
+                <td>Nəticənin Yeri</td>
+                <td>**New Worksheet Ply** (Yeni İş Vərəqi) seçmək, nəticələri əsas datadan ayırmağı və təmiz bir şəkildə analiz etməyi asanlaşdırır.</td>
+            </tr>
+            <tr>
+                <td>**Residuals / Plots**</td>
+                <td>Model Diaqnostikası</td>
+                <td>**Residual Plots** və **Normal Probability Plots** seçimləri Regressiya fərzlərinin yoxlanılması üçün vacibdir.</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <!-- IV. NƏTİCƏNİN OXUNMASI -->
+    <h2>IV. Regressiya Nəticəsi və Dərin Şərh</h2>
+
+    <h3>3.1. SUMMARY OUTPUT (Təhlilə Qısa İcmal)</h3>
+    <table class="analysis-table">
+        <thead>
+            <tr>
+                <th style="width: 200px;">Göstərici</th>
+                <th>Məqsəd və Şərh</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>**Multiple R**</td>
+                <td>Modelin ümumi korrelyasiya gücünü göstərir. 1-ə nə qədər yaxındırsa, bir o qədər güclü münasibət var.</td>
+            </tr>
+            <tr>
+                <td>**R Square ($R^2$)**</td>
+                <td>**Müəyyənləşdirmə Əmsalı.** Asılı Olmayan Dəyişənlərin Asılı Dəyişəndəki dəyişkənliyin nə qədərini izah etdiyini ölçür. Nümunədə: <span class="r-sq-val">19%</span>.</td>
+            </tr>
+            <tr>
+                <td>**Adjusted R Square**</td>
+                <td>Fərqli sayda dəyişənə malik modelləri müqayisə etmək üçün daha etibarlı göstəricidir, çünki əlavə dəyişənlərə görə $R^2$-i düzəldir.</td>
+            </tr>
+            <tr>
+                <td>**Standard Error**</td>
+                <td>Proqnozlaşdırılan Y dəyərləri ilə faktiki Y dəyərləri arasındakı səhvin standart kənarlaşmasıdır. Nə qədər kiçik olsa, model o qədər dəqiqdir.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>3.2. ANOVA (Varyans Analizi)</h3>
+    <table class="analysis-table">
+        <thead>
+            <tr>
+                <th style="width: 200px;">Göstərici</th>
+                <th>Məqsəd və Şərh</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>**Significance F**</td>
+                <td>**Modelin Ümumi P-dəyəri.** Əgər bu rəqəm **0.05-dən kiçikdirsə** (<span class="p-sig">məsələn: 0.000000</span>), bütün regressiya modelinin statistik olaraq əhəmiyyətli olduğu qəbul edilir. Yəni, X dəyişənləri kollektiv şəkildə Y dəyişəninə təsir edir.</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <h3>3.3. COEFFICIENTS (Əmsallar)</h3>
+    <div class="note">
+        <strong>Əsas Şərh Qaydası:</strong> Hər bir dəyişən üçün P-dəyərinə baxın. Əgər **P-value < 0.05** olarsa, həmin dəyişən Asılı Dəyişənə statistik olaraq əhəmiyyətli dərəcədə təsir göstərir.
+    </div>
+
+    <table class="analysis-table">
+        <thead>
+            <tr>
+                <th style="width: 250px;">Dəyişən Adı</th>
+                <th style="width: 100px;">Coefficients</th>
+                <th style="width: 150px;">P-value</th>
+                <th>Şərh</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>**Intercept**</td>
+                <td>0.33</td>
+                <td>0.00000000</td>
+                <td>Bütün X-lər sıfır olduqda Y-in proqnozlaşdırılan dəyəridir.</td>
+            </tr>
+            <tr>
+                <td>**satisfaction_level**</td>
+                <td>+0.1076</td>
+                <td class="highlight-green">0.00000000</td>
+                <td><span class="p-sig">Əhəmiyyətlidir.</span> Müsbət əmsal artan razılıq səviyyəsinin Asılı Dəyişənə müsbət təsir etdiyini göstərir.</td>
+            </tr>
+            <tr>
+                <td>**time_spend_company**</td>
+                <td>+0.0081</td>
+                <td class="highlight-green">0.00000000</td>
+                <td><span class="p-sig">Əhəmiyyətlidir.</span> Şirkətdə keçirilən vaxtın Asılı Dəyişənə müsbət təsiri var.</td>
+            </tr>
+             <tr>
+                <td>**Work_accident**</td>
+                <td>-0.0059</td>
+                <td style="color: #9c27b0;">0.09736427</td>
+                <td><span style="color: #9c27b0;">Əhəmiyyətsizdir.</span> (P > 0.05). Bu dəyişənin təsiri statistik olaraq etibarlı sayılmır.</td>
+            </tr>
+            <tr>
+                <td>**Is_Salary_High**</td>
+                <td>-0.0158</td>
+                <td class="highlight-green">0.00085665</td>
+                <td><span class="p-sig">Əhəmiyyətlidir.</span> Mənfi əmsal yüksək maaşın Asılı Dəyişənə mənfi (azaldıcı) təsir etdiyini göstərir.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>```
